@@ -1,0 +1,299 @@
+LLM Instructions – Data Source to Vector Store Project
+=======================================================
+
+This file aggregates all prompts and instructions given for the development of the Mantis project.
+
+================================================================================
+Instruction 1: Initial Project Creation
+================================================================================
+
+Initial Request:
+----------------
+Build a Python project that can pull all feeds from a help forum site (example: Atlassian Community).
+
+Requirements:
+- Save each file with a maximum size of 10 MB.
+- Develop a process to chunk each file and index them into an embedded vector using FAISS.
+- Implement in-memory vector search to query for relevant problem resolutions using semantic search.
+
+Key Features:
+- Data ingestion from help forum feeds
+- File size management (10 MB limit)
+- Text chunking for vector indexing
+- FAISS vector store integration
+- Semantic search capabilities
+
+================================================================================
+Instruction 2: Plugin-Based Chunking System
+================================================================================
+
+After Initial Implementation:
+
+Refactor the chunking logic to be plugin-based.
+
+Requirements:
+- Provide configuration options to use either:
+  * Fixed-length chunking
+  * Recursive chunking
+  * Structural chunking
+
+Implementation Notes:
+- Create a plugin architecture for chunkers
+- Each chunker should implement a common interface
+- Chunkers should be configurable via configuration file
+- Support for multiple chunking strategies
+- Easy to add new chunking strategies
+
+================================================================================
+Instruction 3: Design Documentation and Code Modularization
+================================================================================
+
+After Chunking System Implementation:
+
+Requirements:
+- Create high-level and low-level design documentation
+- Link documentation with the README file
+- Ensure the README is elaborate and provides rich project details
+- Modularize code and include relevant package structure references
+
+Documentation Requirements:
+- High-level design document covering:
+  * System architecture
+  * Component interactions
+  * Data flow
+  * Design decisions
+  * Extension points
+
+- Low-level design document covering:
+  * Detailed component design
+  * Class structures
+  * Method signatures
+  * Data structures
+  * Sequence diagrams
+  * Error handling
+
+- README should include:
+  * Project overview
+  * Features
+  * Installation instructions
+  * Usage examples
+  * Configuration guide
+  * Plugin system documentation
+  * Architecture diagrams
+  * Links to design documents
+
+================================================================================
+Instruction 4: Plugin-Based Data Source System
+================================================================================
+
+After Design Documentation:
+
+Requirements:
+- Generalize feed inputs so that sources can be swapped via plugin configs
+- Support multiple data source types:
+  * RSS feeds
+  * JQL query to JIRA/JSM
+  * REST API endpoints
+  * Other data sources (extensible)
+
+Implementation Requirements:
+- Make data source input fully configurable and modular
+- Plugin-based architecture for data sources
+- Each data source should implement a common interface
+- Support for multiple data sources simultaneously
+- Easy to add new data source types
+
+Documentation Updates:
+- Update design documentation to reflect plugin-based data sources
+- Update README to reflect these changes
+- Use relevant emojis and additional richness where feasible
+- Include examples for each data source type
+
+================================================================================
+Instruction 5: Create Instructions File
+================================================================================
+
+Current:
+
+Create a llm-instructs.txt file that aggregates all prompts and instructions given so far.
+
+This file should:
+- Document all instructions in chronological order
+- Include requirements and implementation notes
+- Serve as a reference for future development
+- Be comprehensive and clear
+
+================================================================================
+Instruction 6: Comprehensive Study Documentation and Observability System
+================================================================================
+
+After Core Implementation:
+
+Requirements:
+-------------
+
+1. Chunkers Study Documentation:
+   - Create a detailed study explanation file for chunkers folder classes
+   - Explain each chunking strategy present in the implementation:
+     * Fixed-length chunking
+     * Recursive chunking
+     * Structural chunking
+   - Document alternative chunking strategies not currently implemented:
+     * Semantic chunking
+     * Sliding window chunking
+     * Token-based chunking
+     * Sentence transformers chunking
+     * Content-aware chunking
+   - Include performance comparisons, use case recommendations, and implementation details
+
+2. Vector Store Comparison Documentation:
+   - Create a comprehensive explanation file for vector_store folder classes
+   - Detail various vector store options available:
+     * FAISS (multiple index types: FlatL2, IVFFlat, IVFPQ, HNSW)
+     * In-memory tensor-based (NumPy, PyTorch CPU/GPU)
+     * Chroma, Pinecone, Weaviate, Qdrant, Milvus
+   - Create detailed comparison study with tabular form including:
+     * Performance metrics (index speed, search speed)
+     * Memory usage (MB per 1M vectors)
+     * Disk usage requirements
+     * Maximum vectors supported
+     * Accuracy metrics
+     * Setup complexity
+   - Include in-memory options using tensors and FAISS
+   - Provide implementation examples and migration guides
+
+3. Observability System:
+   - Create observability folder with appropriate logic to measure crucial parameters:
+     * Metrics collection (counters, gauges, histograms, timers)
+     * Structured logging with JSON format
+     * Distributed tracing for request/operation tracking
+     * Health checks for system components
+     * Performance monitoring (CPU, memory, disk, network)
+   - Implement thread-safe, configurable observability components
+   - Support for metrics export and analysis
+
+4. Observability Documentation:
+   - Create comprehensive explanation file in docs detailing:
+     * Observability architecture and approach
+     * Usage examples for each component
+     * Integration guide with existing code
+     * Best practices and recommendations
+     * Monitoring dashboard suggestions
+
+Implementation Details:
+----------------------
+- All documentation should be comprehensive and include code examples
+- Observability system should be non-intrusive with minimal performance impact
+- Metrics should support export to JSON format
+- Logging should support both structured (JSON) and human-readable formats
+- Health checks should be extensible for custom components
+- Performance monitoring should support continuous monitoring with configurable intervals
+
+Deliverables:
+-----------
+1. docs/chunkers_study.md - Comprehensive chunking strategies study
+2. docs/vector_store_comparison.md - Detailed vector store comparison with tables
+3. mantis/observability/ - Complete observability module with:
+   - metrics.py - Metrics collection
+   - logger.py - Structured logging
+   - tracer.py - Distributed tracing
+   - health.py - Health checks
+   - performance.py - Performance monitoring
+4. docs/observability_guide.md - Complete observability documentation
+
+================================================================================
+Summary of All Requirements
+================================================================================
+
+Core Functionality:
+------------------
+1. Pull feeds from help forum sites (e.g., Atlassian Community)
+2. Save files with maximum size of 10 MB
+3. Chunk files using configurable strategies
+4. Index chunks into FAISS vector store
+5. Implement in-memory semantic search
+
+Architecture Requirements:
+-------------------------
+1. Plugin-based chunking system with multiple strategies:
+   - Fixed-length chunking
+   - Recursive chunking
+   - Structural chunking
+
+2. Plugin-based data source system supporting:
+   - RSS feeds
+   - JIRA/JSM (via JQL)
+   - REST APIs
+   - Extensible for other sources
+
+3. Modular code structure with clear separation of concerns
+
+4. Configuration-driven system (YAML-based)
+
+Documentation Requirements:
+--------------------------
+1. High-level design document
+2. Low-level design document
+3. Comprehensive README with:
+   - Rich project details
+   - Architecture diagrams
+   - Usage examples
+   - Configuration guide
+   - Plugin system documentation
+   - Links to design documents
+   - Emojis and visual elements
+
+4. Chunkers study guide with:
+   - Detailed explanation of implemented strategies
+   - Alternative strategies documentation
+   - Performance comparisons
+   - Use case recommendations
+
+5. Vector store comparison guide with:
+   - Detailed comparison tables
+   - Performance, memory, and accuracy metrics
+   - In-memory tensor and FAISS options
+   - Implementation examples
+
+6. Observability guide with:
+   - Architecture overview
+   - Component usage examples
+   - Integration guide
+   - Best practices
+
+7. LLM instructions file (this file)
+
+Technical Requirements:
+---------------------
+1. Python 3.8+
+2. FAISS for vector storage
+3. Sentence transformers for embeddings
+4. Modular, extensible architecture
+5. Configuration via YAML
+6. CLI interface for operations
+7. Error handling and logging
+8. File size management (10 MB limit)
+
+Extension Points:
+---------------
+1. Easy to add new data sources
+2. Easy to add new chunking strategies
+3. Easy to add new vector store backends (future)
+4. Configuration-driven without code changes
+5. Observability system extensible for custom metrics and health checks
+
+Observability Requirements:
+-------------------------
+1. Metrics collection (counters, gauges, histograms, timers)
+2. Structured logging with context enrichment
+3. Distributed tracing for operation tracking
+4. Health checks for system components
+5. Performance monitoring (CPU, memory, disk, network)
+6. Thread-safe implementation
+7. Configurable and non-intrusive
+8. Export capabilities for analysis
+
+================================================================================
+End of Instructions
+================================================================================
+

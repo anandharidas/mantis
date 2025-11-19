@@ -1,0 +1,80 @@
+# Mantis Configuration File
+# This file configures data sources, chunkers, and vector store settings
+
+# Data Sources Configuration
+# Each data source can be enabled/disabled and configured independently
+data_sources:
+  - type: rss
+    name: atlassian_community
+    enabled: true
+    params:
+      url: "https://community.atlassian.com/feeds/all.rss"
+  
+  # Example JIRA/JSM configuration
+  # - type: jira
+  #   name: jira_issues
+  #   enabled: false
+  #   params:
+  #     server_url: "https://your-domain.atlassian.net"
+  #     jql_query: "project = PROJ AND status = Resolved"
+  #     username: "your-email@example.com"
+  #     api_token: "your-api-token"
+  
+  # Example API configuration
+  # - type: api
+  #   name: custom_api
+  #   enabled: false
+  #   params:
+  #     url: "https://api.example.com/data"
+  #     method: "GET"
+  #     headers:
+  #       "Content-Type": "application/json"
+  #     auth:
+  #       type: "bearer"
+  #       token: "your-token"
+  #     data_extractor: "$.items"
+
+# Chunkers Configuration
+# Multiple chunkers can be configured, but only the first enabled one is used
+chunkers:
+  - type: recursive
+    name: recursive_chunker
+    enabled: true
+    params:
+      chunk_size: 1000
+      chunk_overlap: 200
+      separators:
+        - "\n\n"
+        - "\n"
+        - ". "
+        - " "
+  
+  # Alternative chunking strategies
+  # - type: fixed_length
+  #   name: fixed_chunker
+  #   enabled: false
+  #   params:
+  #     chunk_size: 1000
+  #     chunk_overlap: 200
+  
+  # - type: structural
+  #   name: structural_chunker
+  #   enabled: false
+  #   params:
+  #     max_chunk_size: 2000
+  #     structure_patterns:
+  #       - "^#{1,6}\\s+.+$"
+  #       - "^==+\\s*$"
+
+# Vector Store Configuration
+vector_store:
+  type: faiss
+  index_path: "vector_index"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  dimension: 384
+
+# Storage Configuration
+storage:
+  output_dir: "data"
+  max_file_size_mb: 10
+
